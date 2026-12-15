@@ -1,0 +1,67 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #172637;
+  background: #eef3f6;
+  font-size: 15px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { display: grid; grid-template-columns: 330px minmax(0, 1fr); min-height: 100dvh; }
+aside { background: #fff; padding: 26px 22px; }
+header { border-bottom: 1px solid #dce4ea; padding-bottom: 16px; }
+h1 { font-size: 1.65rem; margin: 0; }
+.miasto { margin: 3px 0 0; }
+fieldset { border: 0; padding: 0; margin: 20px 0 0; }
+legend, .algorytm { font-weight: 650; }
+.tryby, .akcje { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+.tryby label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #cdd9e1;
+  border-radius: 6px;
+  padding: 7px;
+  cursor: pointer;
+}
+
+.tryby label:has(input:checked) { background: #e6f2f0; border-color: #187a6d; }
+input { accent-color: #11665d; margin: 0; }
+#podpowiedz, #liczniki, .miasto { color: #4c5f6e; }
+#podpowiedz, #liczniki, #status { font-size: .9rem; }
+#podpowiedz { min-height: 2.6em; margin-bottom: 0; }
+.punkty { border-block: 1px solid #dce4ea; margin: 12px 0; padding: 7px 0; }
+.punkty > div { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; }
+dd { margin: 0; }
+.kropka { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+.start { background: #087452; }
+.cel { background: #b12f3d; }
+
+button, select {
+  border: 1px solid #bbcbd6;
+  border-radius: 6px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  padding: 8px 11px;
+}
+
+button { cursor: pointer; }
+#oblicz { flex: 1; background: #11665d; border-color: #11665d; color: white; font-weight: 650; }
+button:disabled, select:disabled { opacity: .6; cursor: default; }
+:focus-visible { outline: 2px solid #11665d; outline-offset: 2px; }
+select { display: block; width: 100%; margin-top: 7px; }
+.wariant-trasy { display: flex; align-items: center; gap: 7px; margin-top: 7px; }
+.probka-trasy { width: 14px; height: 4px; border-radius: 2px; }
+.metryki-trasy { color: #4c5f6e; font-size: .88rem; margin: 3px 0 0 34px; }
+.ustawienia { margin-top: 18px; }
+#status.blad { color: #9b2532; }
+#mapa { height: 100dvh; position: sticky; top: 0; background: #e1e8ed; }
+#mapa.wybieranie { cursor: crosshair; }
+
+@media (max-width: 700px) {
+  main { grid-template-columns: 1fr; }
+  #mapa { height: 60dvh; grid-row: 1; position: relative; }
+  aside { padding: 18px; }
+}

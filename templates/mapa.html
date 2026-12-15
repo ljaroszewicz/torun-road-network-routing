@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trasy drogowe · Toruń</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='leaflet/leaflet.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='mapa.css') }}">
+  <script defer src="{{ url_for('static', filename='leaflet/leaflet.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='mapa.js') }}"></script>
+</head>
+<body>
+  <main>
+    <aside aria-label="Planowanie trasy"
+           data-api-graf="{{ url_for('api_graf') }}"
+           data-api-linie="{{ url_for('api_linie') }}"
+           data-api-punkt="{{ url_for('api_punkt') }}"
+           data-api-trasy="{{ url_for('api_trasy') }}"
+           data-kolory='{{ kolory | tojson }}'>
+      <header>
+        <h1>Trasy drogowe</h1>
+        <p class="miasto">Toruń i okolice</p>
+      </header>
+
+      <fieldset>
+        <legend>Wybierz działanie</legend>
+        <div class="tryby">
+          <label><input type="radio" name="tryb" value="przesuwanie" checked> Przesuń</label>
+          <label><input type="radio" name="tryb" value="start"> Start</label>
+          <label><input type="radio" name="tryb" value="cel"> Cel</label>
+        </div>
+        <p id="podpowiedz">Przeciągnij mapę lub wybierz Start albo Cel.</p>
+      </fieldset>
+
+      <dl class="punkty">
+        <div><dt><span class="kropka start"></span>Start</dt><dd id="start">Brak punktu</dd></div>
+        <div><dt><span class="kropka cel"></span>Cel</dt><dd id="cel">Brak punktu</dd></div>
+      </dl>
+
+      <label class="algorytm" for="algorytm">Algorytm trasy najkrótszej</label>
+      <select id="algorytm">
+        <option value="dijkstra">Dijkstra</option>
+        <option value="astar">A*</option>
+      </select>
+
+      <div class="akcje">
+        <button id="oblicz" type="button" disabled>Wyznacz trasy</button>
+        <button id="wyczysc" type="button" disabled>Wyczyść</button>
+      </div>
+
+      <button id="eksport" type="button" disabled>Eksportuj GPKG (ZIP)</button>
+
+      <fieldset class="wynik">
+        <legend>Widoczność tras</legend>
+        {% for klucz, nazwa in [('Najkrotsza', 'Najkrótsza'), ('Najszybsza', 'Najszybsza'), ('Alternatywna', 'Alternatywna')] %}
+          <label class="wariant-trasy">
+            <input type="checkbox" name="trasa" value="{{ klucz }}" checked disabled>
+            <span class="probka-trasy" style="background: {{ kolory[klucz] }}" aria-hidden="true"></span>
+            {{ nazwa }}
+          </label>
+          <p class="metryki-trasy" id="metryki-{{ klucz }}" hidden></p>
+        {% endfor %}
+      </fieldset>
+
+      <div class="ustawienia">
+        <label><input type="checkbox" id="graf" disabled> Pokaż graf drogowy</label>
+        <p id="liczniki"></p>
+      </div>
+      <p id="status" role="status" aria-live="polite">Wczytuję graf drogowy…</p>
+    </aside>
+    <div id="mapa" role="region" aria-label="Interaktywna mapa Torunia"></div>
+  </main>
+</body>
+</html>
